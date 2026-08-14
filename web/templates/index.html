@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>S5 Microprocessor Emulator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>S5 Microprocessor Emulator</h1>
+        <p>Interactive 8-bit CPU simulator</p>
+    </div>
+
+    <div id="status" class="status">READY</div>
+</header>
+
+<main>
+
+    <section class="editor panel">
+        <h2>Assembly Program</h2>
+
+        <textarea id="program">{{ program }}</textarea>
+
+        <div class="buttons">
+            <button onclick="loadProgram()">LOAD</button>
+            <button onclick="stepCPU()">STEP</button>
+            <button onclick="runCPU()">RUN</button>
+            <button onclick="resetCPU()">RESET</button>
+        </div>
+
+        <div id="message">Ready.</div>
+    </section>
+
+
+    <section class="panel">
+        <h2>CPU Registers</h2>
+
+        <div class="register-grid">
+            <div class="register">
+                <span>A</span>
+                <strong id="reg-A">00</strong>
+            </div>
+
+            <div class="register">
+                <span>B</span>
+                <strong id="reg-B">00</strong>
+            </div>
+
+            <div class="register">
+                <span>C</span>
+                <strong id="reg-C">00</strong>
+            </div>
+
+            <div class="register">
+                <span>D</span>
+                <strong id="reg-D">00</strong>
+            </div>
+        </div>
+
+        <div class="cpu-info">
+            <div>
+                <span>Program Counter</span>
+                <strong id="pc">00</strong>
+            </div>
+
+            <div>
+                <span>Stack Pointer</span>
+                <strong id="sp">FF</strong>
+            </div>
+
+            <div>
+                <span>Cycles</span>
+                <strong id="cycles">0</strong>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="panel">
+        <h2>CPU Flags</h2>
+
+        <div class="flags">
+            <div>
+                <span>ZERO</span>
+                <strong id="flag-zero">0</strong>
+            </div>
+
+            <div>
+                <span>CARRY</span>
+                <strong id="flag-carry">0</strong>
+            </div>
+
+            <div>
+                <span>NEGATIVE</span>
+                <strong id="flag-negative">0</strong>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="panel memory-panel">
+        <h2>Memory — First 64 Bytes</h2>
+
+        <div id="memory" class="memory"></div>
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
