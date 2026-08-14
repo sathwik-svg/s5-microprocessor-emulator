@@ -3,85 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>S5 | Microprocessor Emulator</title>
+<title>S5 Microprocessor Emulator</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050816;color:#eaf2ff;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(70,120,190,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(70,120,190,.06) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(to bottom,#000,transparent 85%);pointer-events:none}.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:50px 6%;overflow:hidden}.hero:after{content:"";position:absolute;width:650px;height:650px;border-radius:50%;background:radial-gradient(circle,rgba(0,180,255,.16),transparent 68%);filter:blur(10px);animation:pulse 5s infinite alternate}.content{position:relative;z-index:3;text-align:center;max-width:1100px}.eyebrow{letter-spacing:5px;color:#70d7ff;font-size:12px;font-weight:800}.hero h1{font-size:clamp(42px,8vw,92px);line-height:.95;margin:20px 0;background:linear-gradient(90deg,#fff,#75dfff,#9c9cff,#fff);background-size:250%;-webkit-background-clip:text;color:transparent;animation:shine 6s linear infinite}.hero p{font-size:clamp(16px,2vw,21px);color:#91a4c7;max-width:760px;margin:25px auto;line-height:1.7}.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{padding:13px 22px;border:1px solid #31527d;border-radius:9px;background:#0b1428;color:white;text-decoration:none;font-weight:800;transition:.25s}.btn:hover{transform:translateY(-3px);border-color:#70d7ff;box-shadow:0 0 30px rgba(0,190,255,.2)}.chip{width:min(480px,80vw);height:280px;margin:55px auto 0;position:relative;transform:perspective(900px) rotateX(16deg) rotateY(-12deg);animation:float 5s ease-in-out infinite}.core{position:absolute;inset:65px 85px;background:linear-gradient(145deg,#182844,#080f20);border:2px solid #4e8ec2;border-radius:20px;box-shadow:0 0 35px rgba(0,190,255,.25),inset 0 0 40px rgba(40,100,180,.12);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:25px;letter-spacing:3px}.core:before{content:"";position:absolute;inset:12px;border:1px dashed #356a99;border-radius:12px;animation:spin 12s linear infinite}.pin{position:absolute;width:38px;height:5px;background:#4d9cca;box-shadow:0 0 12px #4d9cca}.p1{left:25px;top:85px}.p2{left:10px;top:135px}.p3{left:25px;top:185px}.p4{right:25px;top:85px}.p5{right:10px;top:135px}.p6{right:25px;top:185px}.node{position:absolute;width:14px;height:14px;background:#70d7ff;border-radius:50%;box-shadow:0 0 18px #70d7ff;animation:data 2.5s linear infinite}.n1{left:60px;top:82px}.n2{right:60px;top:180px;animation-delay:1s}.section{padding:90px 6%;position:relative}.section h2{text-align:center;font-size:38px;margin:0 0 45px}.grid{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{padding:28px;background:rgba(12,22,42,.82);border:1px solid #223958;border-radius:15px;backdrop-filter:blur(10px);transition:.3s}.card:hover{transform:translateY(-8px) rotateX(2deg);border-color:#4d9cca;box-shadow:0 15px 45px rgba(0,150,255,.12)}.icon{font-size:28px}.card h3{margin:15px 0 8px}.card p{color:#8fa2c1;line-height:1.7}.terminal{max-width:1000px;margin:auto;background:#050a14;border:1px solid #274667;border-radius:14px;box-shadow:0 20px 70px rgba(0,0,0,.4);overflow:hidden}.bar{padding:12px 16px;border-bottom:1px solid #1d3048;color:#6f86a8;font:12px monospace}.screen{padding:25px;font:14px/2 monospace;color:#75dfff;min-height:220px}.screen span{color:#aebddd}.architecture{max-width:1000px;margin:auto;text-align:center}.flow{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.box{padding:18px 22px;border:1px solid #37658b;border-radius:10px;background:#0b1528;box-shadow:0 0 25px rgba(0,160,255,.08)}.arrow{color:#70d7ff;font-size:25px}footer{text-align:center;padding:45px;color:#647996;border-top:1px solid #17283e}@keyframes float{50%{transform:perspective(900px) rotateX(20deg) rotateY(12deg) translateY(-15px)}}@keyframes shine{to{background-position:250% center}}@keyframes pulse{to{transform:scale(1.25);opacity:.55}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes data{0%{transform:translateX(0);opacity:0}20%{opacity:1}100%{transform:translateX(360px);opacity:0}}@media(max-width:850px){.grid{grid-template-columns:1fr}.chip{height:220px}.core{inset:50px 55px;font-size:18px}.section{padding:65px 5%}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#040713;color:#eaf4ff;font-family:Inter,system-ui,sans-serif}body:before{content:"";position:fixed;inset:0;background:linear-gradient(#18304a22 1px,transparent 1px),linear-gradient(90deg,#18304a22 1px,transparent 1px);background-size:42px 42px;pointer-events:none;z-index:-1}
+header{min-height:72vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 6%;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,#008cff25,transparent 68%);animation:pulse 5s infinite alternate}
+.hero{position:relative;z-index:2}.eyebrow{color:#6edbff;letter-spacing:5px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(44px,8vw,90px);line-height:.95;margin:20px 0;background:linear-gradient(90deg,#fff,#66ddff,#9d9dff,#fff);background-size:250%;-webkit-background-clip:text;color:transparent;animation:shine 6s linear infinite}.hero p{max-width:760px;margin:20px auto;color:#91a5c7;line-height:1.7;font-size:18px}
+.chip{width:430px;height:220px;max-width:90vw;margin:45px auto 0;position:relative;transform:perspective(800px) rotateX(16deg) rotateY(-10deg);animation:float 5s ease-in-out infinite}.core{position:absolute;inset:50px 70px;border:2px solid #4b9aca;border-radius:18px;background:linear-gradient(145deg,#172943,#070d1b);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:25px;letter-spacing:3px;box-shadow:0 0 45px #00b7ff2a,inset 0 0 35px #2972a322}.core:after{content:"";position:absolute;inset:12px;border:1px dashed #4b9aca;border-radius:10px;animation:spin 10s linear infinite}.pin{position:absolute;width:40px;height:4px;background:#58c9ff;box-shadow:0 0 12px #58c9ff}.a{left:15px;top:70px}.b{left:5px;top:110px}.c{left:15px;top:150px}.d{right:15px;top:70px}.e{right:5px;top:110px}.f{right:15px;top:150px}
+.section{padding:75px 5%;max-width:1250px;margin:auto}.section h2{text-align:center;font-size:36px;margin-bottom:35px}.panel{background:#0b1325dd;border:1px solid #263e5b;border-radius:15px;padding:22px;box-shadow:0 20px 60px #0005;backdrop-filter:blur(10px)}
+.editor{margin-bottom:25px}textarea{width:100%;height:260px;resize:vertical;background:#030811;color:#72dcff;border:1px solid #315274;border-radius:10px;padding:18px;font:14px/1.7 monospace;outline:none}textarea:focus{border-color:#6edbff;box-shadow:0 0 20px #00aaff18}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{background:#10223d;border:1px solid #315274;color:#eaf4ff;border-radius:8px;padding:11px 20px;font-weight:800;cursor:pointer}button:hover{border-color:#6edbff;transform:translateY(-2px)}#message{margin-top:12px;color:#8fa5c5;font:13px monospace}
+.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:20px}.registers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.box{background:#060d1a;border:1px solid #243b58;border-radius:10px;padding:17px}.box span{display:block;color:#7188a9;font-size:10px;letter-spacing:1px;text-transform:uppercase}.box strong{display:block;margin-top:7px;font:25px monospace;color:#72dcff}.flags{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.memory-panel{margin-top:20px}.memory{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.cell{background:#060d1a;border:1px solid #203650;border-radius:5px;padding:8px;text-align:center;font:12px monospace}.cell small{display:block;color:#617998;font-size:9px;margin-bottom:3px}.architecture{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.flow{padding:15px 20px;background:#0b172a;border:1px solid #315274;border-radius:9px;box-shadow:0 0 20px #008cff0b}.arrow{color:#67d8ff;font-size:25px}
+footer{text-align:center;padding:45px;color:#607795;border-top:1px solid #172940}
+@keyframes float{50%{transform:perspective(800px) rotateX(20deg) rotateY(12deg) translateY(-13px)}}@keyframes shine{to{background-position:250% center}}@keyframes pulse{to{transform:scale(1.3);opacity:.5}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.dashboard{grid-template-columns:1fr}.memory{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 
-<section class="hero">
-<div class="content">
-<div class="eyebrow">SYSTEMS ENGINEERING • ASSEMBLY • CLOUD-NATIVE</div>
+<header>
+<div class="hero">
+<div class="eyebrow">SYSTEMS ENGINEERING • ASSEMBLY • CPU ARCHITECTURE</div>
 <h1>S5 MICROPROCESSOR<br>EMULATOR</h1>
-<p>A visual 8-bit CPU laboratory demonstrating processor architecture, assembly language, memory management, stack operations, testing, CI/CD and containerization.</p>
-
-<div class="buttons">
-<a class="btn" href="#architecture">EXPLORE ARCHITECTURE</a>
-<a class="btn" href="#engineering">ENGINEERING</a>
-</div>
-
+<p>Interactive 8-bit processor laboratory with assembly parsing, registers, memory, stack operations, flags and live execution.</p>
 <div class="chip">
 <div class="core">S5 CPU</div>
-<div class="pin p1"></div><div class="pin p2"></div><div class="pin p3"></div>
-<div class="pin p4"></div><div class="pin p5"></div><div class="pin p6"></div>
-<div class="node n1"></div><div class="node n2"></div>
+<div class="pin a"></div><div class="pin b"></div><div class="pin c"></div>
+<div class="pin d"></div><div class="pin e"></div><div class="pin f"></div>
 </div>
 </div>
-</section>
+</header>
 
-<section class="section" id="architecture">
-<h2>CPU Architecture</h2>
-<div class="architecture">
-<div class="flow">
-<div class="box">ASSEMBLER</div><div class="arrow">→</div>
-<div class="box">MACHINE CODE</div><div class="arrow">→</div>
-<div class="box">CPU CORE</div><div class="arrow">→</div>
-<div class="box">MEMORY</div>
+<section class="section">
+
+<h2>Assembly Control Center</h2>
+
+<div class="panel editor">
+
+<textarea id="program">; Enter your assembly program here
+
+MOV A, 10
+ADD A, 20
+STORE A, 100
+MOV A, 0
+LOAD A, 100
+INC A
+DEC A
+HLT</textarea>
+
+<div class="buttons">
+<button onclick="loadProgram()">LOAD PROGRAM</button>
+<button onclick="stepCPU()">STEP</button>
+<button onclick="runCPU()">RUN</button>
+<button onclick="resetCPU()">RESET CPU</button>
+</div>
+
+<div id="message">Ready — enter assembly instructions and press LOAD PROGRAM.</div>
+
+</div>
+
+<div class="dashboard">
+
+<div class="panel">
+<h3>CPU Registers</h3>
+<div class="registers">
+<div class="box"><span>Register A</span><strong id="A">00</strong></div>
+<div class="box"><span>Register B</span><strong id="B">00</strong></div>
+<div class="box"><span>Register C</span><strong id="C">00</strong></div>
+<div class="box"><span>Register D</span><strong id="D">00</strong></div>
+<div class="box"><span>Program Counter</span><strong id="PC">00</strong></div>
+<div class="box"><span>Stack Pointer</span><strong id="SP">FF</strong></div>
+</div>
+</div>
+
+<div class="panel">
+<h3>CPU Flags & Execution</h3>
+<div class="flags">
+<div class="box"><span>ZERO</span><strong id="Z">0</strong></div>
+<div class="box"><span>CARRY</span><strong id="CARRY">0</strong></div>
+<div class="box"><span>NEGATIVE</span><strong id="N">0</strong></div>
 </div>
 <br>
-<div class="flow">
-<div class="box">REGISTERS A B C D</div>
-<div class="box">PC / SP</div>
-<div class="box">ZERO / CARRY / NEGATIVE</div>
-<div class="box">STACK</div>
+<div class="box"><span>CPU STATUS</span><strong id="STATUS">READY</strong></div>
+<br>
+<div class="box"><span>EXECUTION CYCLES</span><strong id="CYCLES">0</strong></div>
 </div>
-</div>
-</section>
 
-<section class="section" id="engineering">
-<h2>Engineering Stack</h2>
-<div class="grid">
-<div class="card"><div class="icon">⚙</div><h3>CPU Engine</h3><p>Custom 8-bit processor with registers, program counter, stack pointer, flags and fetch-decode-execute cycle.</p></div>
-<div class="card"><div class="icon">⌘</div><h3>Assembly Parser</h3><p>Converts human-readable assembly instructions into executable machine-code bytes.</p></div>
-<div class="card"><div class="icon">▣</div><h3>Memory Model</h3><p>Simulated 256-byte address space with load, store and stack operations.</p></div>
-<div class="card"><div class="icon">◆</div><h3>Debugger</h3><p>Interactive execution with step, run, register inspection and memory inspection.</p></div>
-<div class="card"><div class="icon">✓</div><h3>Testing & CI</h3><p>Automated Python tests, coverage analysis and GitHub Actions validation.</p></div>
-<div class="card"><div class="icon">⬡</div><h3>Docker</h3><p>Containerized Flask application designed for reproducible deployment.</p></div>
 </div>
+
+<div class="panel memory-panel">
+<h3>Memory — First 64 Bytes</h3>
+<div id="memory" class="memory"></div>
+</div>
+
 </section>
 
 <section class="section">
-<h2>Live Execution Console</h2>
-<div class="terminal">
-<div class="bar">s5-cpu-terminal — execution trace</div>
-<div class="screen">
-<span>$ load programs/demo.asm</span><br>
-<span>→ assembling instructions...</span><br>
-<span>→ machine code generated</span><br>
-<span>→ CPU initialized</span><br>
-<span>→ FETCH  → DECODE → EXECUTE</span><br>
-<span>→ REGISTER A = 0x1E</span><br>
-<span>→ MEMORY[0x64] = 0x1E</span><br>
-<span>→ CPU STATUS: </span>HALTED<br>
-<span>→ CYCLES: 8</span>
-</div>
+<h2>Architecture</h2>
+<div class="architecture">
+<div class="flow">ASSEMBLY</div><div class="arrow">→</div>
+<div class="flow">ASSEMBLER</div><div class="arrow">→</div>
+<div class="flow">MACHINE CODE</div><div class="arrow">→</div>
+<div class="flow">CPU</div><div class="arrow">→</div>
+<div class="flow">MEMORY</div>
 </div>
 </section>
 
 <footer>
-S5 Microprocessor Emulator · Computer Architecture + Software Engineering
+S5 Microprocessor Emulator · Computer Architecture + Modern Software Engineering
 </footer>
+
+<script>
+const OP={MOV:1,LOAD:2,STORE:3,ADD:4,SUB:5,INC:6,DEC:7,JMP:8,JZ:9,JNZ:10,PUSH:11,POP:12,CALL:13,RET:14,HLT:255};
+const REG={A:0,B:1,C:2,D:3};
+
+let cpu;
+
+function resetCPU(){
+ cpu={r:[0,0,0,0],pc:0,sp:255,mem:new Uint8Array(256),z:false,carry:false,negative:false,halted:false,cycles:0};
+ update();
+ msg("CPU reset. Enter assembly and press LOAD PROGRAM.");
+}
+
+function value(v){
+ v=v.trim();
+ if(/^0x/i.test(v))return parseInt(v,16);
+ if(/^0b/i.test(v))return parseInt(v,2);
+ return parseInt(v,10);
+}
+
+function assemble(source){
+ const out=[];
+ for(const raw of source.split("\n")){
+  const line=raw.split(";")[0].trim();
+  if(!line)continue;
+  const p=line.replaceAll(","," ").split(/\s+/);
+  const ins=p[0].toUpperCase();
+  if(!(ins in OP))throw Error("Unknown instruction: "+ins);
+  out.push(OP[ins]);
+
+  if(["MOV","LOAD","STORE","ADD","SUB"].includes(ins)){
+   if(!(p[1] in REG))throw Error("Invalid register: "+p[1]);
+   out.push(REG[p[1]],value(p[2])&255);
+  }else if(["INC","DEC","PUSH","POP"].includes(ins)){
+   if(!(p[1] in REG))throw Error("Invalid register: "+p[1]);
+   out.push(REG[p[1]]);
+  }else if(["JMP","JZ","JNZ","CALL"].includes(ins)){
+   out.push(value(p[1])&255);
+  }
+ }
+ return out;
+}
+
+function setReg(r,v){
+ cpu.r[r]=v&255;
+ cpu.z=cpu.r[r]===0;
+ cpu.negative=(cpu.r[r]&128)!==0;
+}
+
+function loadProgram(){
+ try{
+  cpu.mem.fill(0);
+  cpu.pc=0;cpu.sp=255;cpu.cycles=0;cpu.halted=false;cpu.z=false;cpu.carry=false;cpu.negative=false;
+  const code=assemble(document.getElementById("program").value);
+  code.forEach((v,i)=>cpu.mem[i]=v);
+  update();
+  msg(code.length+" machine-code bytes loaded.");
+ }catch(e){msg("ASSEMBLY ERROR: "+e.message)}
+}
+
+function byte(){return cpu.mem[cpu.pc++]}
+
+function execute(){
+ const x=byte();
+
+ if(x===OP.MOV)setReg(byte(),byte());
+ else if(x===OP.LOAD){let r=byte(),a=byte();setReg(r,cpu.mem[a])}
+ else if(x===OP.STORE){let r=byte(),a=byte();cpu.mem[a]=cpu.r[r]}
+ else if(x===OP.ADD){let r=byte(),v=byte(),res=cpu.r[r]+v;cpu.carry=res>255;setReg(r,res)}
+ else if(x===OP.SUB){let r=byte(),v=byte(),res=cpu.r[r]-v;cpu.carry=res<0;setReg(r,res)}
+ else if(x===OP.INC)setReg(byte(),cpu.r[cpu.mem[cpu.pc]]);
+ else if(x===OP.DEC)setReg(byte(),cpu.r[cpu.mem[cpu.pc]]);
+ else if(x===OP.JMP)cpu.pc=byte();
+ else if(x===OP.JZ){let a=byte();if(cpu.z)cpu.pc=a}
+ else if(x===OP.JNZ){let a=byte();if(!cpu.z)cpu.pc=a}
+ else if(x===OP.PUSH){let r=byte();cpu.mem[cpu.sp--]=cpu.r[r]}
+ else if(x===OP.POP){let r=byte();setReg(r,cpu.mem[++cpu.sp])}
+ else if(x===OP.CALL){let a=byte();cpu.mem[cpu.sp--]=cpu.pc;cpu.pc=a}
+ else if(x===OP.RET)cpu.pc=cpu.mem[++cpu.sp];
+ else if(x===OP.HLT)cpu.halted=true;
+ else throw Error("Unknown opcode: "+x);
+
+ cpu.cycles++;
+}
+
+function stepCPU(){
+ try{
+  if(cpu.halted)return msg("CPU is already HALTED.");
+  execute();update();msg("Instruction executed.");
+ }catch(e){msg("EXECUTION ERROR: "+e.message)}
+}
+
+function runCPU(){
+ try{
+  let count=0;
+  while(!cpu.halted&&count<1000){execute();count++}
+  if(count>=1000)throw Error("Execution limit reached.");
+  update();msg("Program halted after "+cpu.cycles+" cycles.");
+ }catch(e){msg("EXECUTION ERROR: "+e.message)}
+}
+
+function update(){
+ ["A","B","C","D"].forEach((n,i)=>document.getElementById(n).textContent=cpu.r[i].toString(16).padStart(2,"0").toUpperCase());
+ document.getElementById("PC").textContent=cpu.pc.toString(16).padStart(2,"0").toUpperCase();
+ document.getElementById("SP").textContent=cpu.sp.toString(16).padStart(2,"0").toUpperCase();
+ document.getElementById("Z").textContent=cpu.z?1:0;
+ document.getElementById("CARRY").textContent=cpu.carry?1:0;
+ document.getElementById("N").textContent=cpu.negative?1:0;
+ document.getElementById("CYCLES").textContent=cpu.cycles;
+ document.getElementById("STATUS").textContent=cpu.halted?"HALTED":"RUNNING";
+
+ const m=document.getElementById("memory");m.innerHTML="";
+ for(let i=0;i<64;i++)m.innerHTML+=`<div class="cell"><small>${i.toString(16).padStart(2,"0").toUpperCase()}</small>${cpu.mem[i].toString(16).padStart(2,"0").toUpperCase()}</div>`;
+}
+
+function msg(x){document.getElementById("message").textContent=x}
+
+resetCPU();
+</script>
 
 </body>
 </html>
